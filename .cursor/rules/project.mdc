@@ -1,0 +1,17 @@
+---
+description: Project and Structure Overview
+alwaysApply: true
+---
+**Critical Instruction**: A number of tests cost money to run and are indicated with @pytest.mark.skip - do not run these without explicit permission
+
+- ComfyUI Custom Node
+    - A custom node for ComfyUI that provides access to the Mureka API for audio generation
+    - The project is developed in Python
+    - The root venv is the virtual environment which controls this project
+    - All code required to build the node is contained in src/
+    - All tests to run are contained in test/
+    - All Mureka API documentation is here and must be referenced at all times to ensure accurate use
+      - https://platform.mureka.ai/docs/
+    
+
+

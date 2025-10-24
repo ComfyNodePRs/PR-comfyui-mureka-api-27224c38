@@ -1,0 +1,626 @@
+{
+  "id": "22ba89ba-88b2-49f8-9eef-e546bbd318d6",
+  "revision": 0,
+  "last_node_id": 52,
+  "last_link_id": 44,
+  "nodes": [
+    {
+      "id": 17,
+      "type": "Note",
+      "pos": [
+        110.36273193359375,
+        278.9134521484375
+      ],
+      "size": [
+        437.39532470703125,
+        88
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Add your API key above as this is what the Mureka API needs to know it's you calling their platform.  If you do not have an API key you can sign up for one here\nhttps://platform.mureka.ai"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 44,
+      "type": "Mureka Billing",
+      "pos": [
+        1142.956298828125,
+        -379.5123596191406
+      ],
+      "size": [
+        433.2028503417969,
+        134.8523406982422
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "api_key",
+          "type": "MUREKA_API_KEY",
+          "link": 38
+        },
+        {
+          "name": "*",
+          "shape": 7,
+          "type": "*",
+          "link": 39
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "aux_id": "leewinder/comfyui-mureka-api",
+        "ver": "419ff7bf2d20299095e6259e90a08ba2d353836a",
+        "Node name for S&R": "Mureka Billing"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 45,
+      "type": "Mureka Save",
+      "pos": [
+        1146.06298828125,
+        47.452423095703125
+      ],
+      "size": [
+        433.14202880859375,
+        82
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "result",
+          "type": "MUREKA_GENERATION_RESULT",
+          "link": 40
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "aux_id": "leewinder/comfyui-mureka-api",
+        "ver": "419ff7bf2d20299095e6259e90a08ba2d353836a",
+        "Node name for S&R": "Mureka Save"
+      },
+      "widgets_values": [
+        "audio/ComfyUI",
+        "mp3"
+      ]
+    },
+    {
+      "id": 48,
+      "type": "Note",
+      "pos": [
+        1146.0269775390625,
+        -195.90879821777344
+      ],
+      "size": [
+        430.8726806640625,
+        110.51734161376953
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "The billing node is a simply utility node which queries your account and returns back what credit you have available.\n\nThe * input can be any type and simply allows you to put it anywhere in the graph so you can see any account changes as they happen"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 50,
+      "type": "Mureka Instrumental",
+      "pos": [
+        629.68310546875,
+        28.546192169189453
+      ],
+      "size": [
+        434.71124267578125,
+        78
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "instrumental",
+          "type": "MUREKA_INSTRUMENTAL",
+          "link": 41
+        },
+        {
+          "name": "api_key",
+          "type": "MUREKA_API_KEY",
+          "link": 42
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "MUREKA_GENERATION_RESULT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "aux_id": "leewinder/comfyui-mureka-api",
+        "ver": "419ff7bf2d20299095e6259e90a08ba2d353836a",
+        "Node name for S&R": "Mureka Instrumental"
+      },
+      "widgets_values": [
+        "auto"
+      ]
+    },
+    {
+      "id": 15,
+      "type": "Mureka Text Prompt",
+      "pos": [
+        107.78669738769531,
+        -262.5143127441406
+      ],
+      "size": [
+        439.5802307128906,
+        494.11505126953125
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "instrumental",
+          "type": "MUREKA_INSTRUMENTAL",
+          "links": [
+            17,
+            41
+          ]
+        },
+        {
+          "name": "lyrics",
+          "type": "MUREKA_LYRICS",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "leewinder/comfyui-mureka-api",
+        "ver": "69a5db6a42006e4fea1c5e4030a4f17da5c066ca",
+        "Node name for S&R": "Mureka Text Prompt"
+      },
+      "widgets_values": [
+        "In the style of a mid-90's UK brit-pop band, heavy on the acoustic guitar",
+        "(Verse 1)\nWoke up late, the city’s grey,\nAnother dream just washed away.\nGot a pocket full of nothin’ new,\nBut I’ve still got time, and I’ve still got you.\n\n(Pre-Chorus)\nThey said the stars don’t shine this far,\nBut I see ‘em in your eyes, love, where you are.\n\n(Chorus)\nSo don’t fade out on me tonight,\nWe’re half a world away, but we’ll be all right.\nIf the sun don’t rise, we’ll make our own light,\nJust don’t fade out on me tonight.\n\n(Verse 2)\nBus stop faces, empty dreams,\nAnother pint, another scheme.\nTalk is cheap and so are lies,\nBut I can still see truth in your eyes.\n\n(Pre-Chorus)\nWe’ll never be what they call “great”,\nBut we’ve got fire they can’t replicate.\n\n(Chorus)\nSo don’t fade out on me tonight,\nWe’re half a world away, but we’ll be all right.\nIf the sun don’t rise, we’ll make our own light,\nJust don’t fade out on me tonight.\n\n(Bridge)\nMaybe I’m a fool, maybe I’m blind,\nMaybe this town’s just lost its mind.\nBut I’ll keep singing your name out loud,\nTill I’m gone, till I’m gone.\n\n(Chorus – Repeat, softer then louder)\nDon’t fade out on me tonight…\nWe’re half a world away, but we’ll be all right…\nIf the sun don’t rise, we’ll make our own light…\nJust don’t fade out on me tonight.\n\n(Outro)\nWoke up late, but I’m still fine,\nGot your name written under mine."
+      ]
+    },
+    {
+      "id": 9,
+      "type": "Mureka API Key",
+      "pos": [
+        104.09503173828125,
+        -379.7047424316406
+      ],
+      "size": [
+        443.9091491699219,
+        69.76441192626953
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "api_key",
+          "type": "MUREKA_API_KEY",
+          "links": [
+            22,
+            38,
+            42
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "leewinder/comfyui-mureka-api",
+        "ver": "69a5db6a42006e4fea1c5e4030a4f17da5c066ca",
+        "Node name for S&R": "Mureka API Key"
+      },
+      "widgets_values": [
+        "<add API key here>"
+      ]
+    },
+    {
+      "id": 18,
+      "type": "Note",
+      "pos": [
+        629.2794799804688,
+        -227.0037841796875
+      ],
+      "size": [
+        434.84771728515625,
+        117.87660217285156
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Auto will select the latest model, except for mureka-01.  This is how the Mureka API works, so if you want to use the latest model, then you need to explicitly select that.\n\nMureka-o1 does cost more, and the cost of each generation can be seen here\nhttps://platform.mureka.ai/pricing "
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 51,
+      "type": "Note",
+      "pos": [
+        629.341796875,
+        153.44566345214844
+      ],
+      "size": [
+        434.148193359375,
+        101.13511657714844
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Auto will select the latest model and only mureka-6 and mureka-7.5 are available for instrumental music generation.  \n\nPlease check the cost of each generation on the Mureka website\nhttps://platform.mureka.ai/pricing "
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 46,
+      "type": "Mureka Decode Audio",
+      "pos": [
+        1669.53857421875,
+        -139.5591278076172
+      ],
+      "size": [
+        213.26292419433594,
+        26
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "result",
+          "type": "MUREKA_GENERATION_RESULT",
+          "link": 43
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            44
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "leewinder/comfyui-mureka-api",
+        "ver": "419ff7bf2d20299095e6259e90a08ba2d353836a",
+        "Node name for S&R": "Mureka Decode Audio"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 49,
+      "type": "Note",
+      "pos": [
+        1146.3685302734375,
+        175.33905029296875
+      ],
+      "size": [
+        433.5337219238281,
+        158.93624877929688
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "The Mureka Save file will save the audio file generated (or both .mp3 and .flac if you select all, and it will also save a JSON file containing the metadata for this generation.\n\nThat metadata file is your link back to the generation of these files as a way to show these files were generated by you should there be any claims made against the music.\n\nIt's highly recommended to keep this metadata file alongside the original audio samples for future reference if needed."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 52,
+      "type": "Note",
+      "pos": [
+        1672.565673828125,
+        46.70572280883789
+      ],
+      "size": [
+        516.8629760742188,
+        88
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "The decode audio will take the generated sample and convert it into a ComfyUI AUDIO object, allowing you to pass it along to other AUDIO based nodes as needed.  "
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 47,
+      "type": "SaveAudioMP3",
+      "pos": [
+        1918.095703125,
+        -140.36724853515625
+      ],
+      "size": [
+        270,
+        136
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 44
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.62",
+        "Node name for S&R": "SaveAudioMP3"
+      },
+      "widgets_values": [
+        "audio/ComfyUI",
+        "V0"
+      ]
+    },
+    {
+      "id": 16,
+      "type": "Mureka Song",
+      "pos": [
+        627.6254272460938,
+        -375.3145446777344
+      ],
+      "size": [
+        440.5390930175781,
+        102.10738372802734
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "instrumental",
+          "type": "MUREKA_INSTRUMENTAL",
+          "link": 17
+        },
+        {
+          "name": "lyrics",
+          "type": "MUREKA_LYRICS",
+          "link": 21
+        },
+        {
+          "name": "api_key",
+          "type": "MUREKA_API_KEY",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "MUREKA_GENERATION_RESULT",
+          "links": [
+            39,
+            40,
+            43
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "leewinder/comfyui-mureka-api",
+        "ver": "a7bf2e75798c94dbf4cba5be6897e67086043486",
+        "Node name for S&R": "Mureka Song"
+      },
+      "widgets_values": [
+        "auto"
+      ]
+    }
+  ],
+  "links": [
+    [
+      17,
+      15,
+      0,
+      16,
+      0,
+      "MUREKA_INSTRUMENTAL"
+    ],
+    [
+      21,
+      15,
+      1,
+      16,
+      1,
+      "MUREKA_LYRICS"
+    ],
+    [
+      22,
+      9,
+      0,
+      16,
+      2,
+      "MUREKA_API_KEY"
+    ],
+    [
+      38,
+      9,
+      0,
+      44,
+      0,
+      "MUREKA_API_KEY"
+    ],
+    [
+      39,
+      16,
+      0,
+      44,
+      1,
+      "*"
+    ],
+    [
+      40,
+      16,
+      0,
+      45,
+      0,
+      "MUREKA_GENERATION_RESULT"
+    ],
+    [
+      41,
+      15,
+      0,
+      50,
+      0,
+      "MUREKA_INSTRUMENTAL"
+    ],
+    [
+      42,
+      9,
+      0,
+      50,
+      1,
+      "MUREKA_API_KEY"
+    ],
+    [
+      43,
+      16,
+      0,
+      46,
+      0,
+      "MUREKA_GENERATION_RESULT"
+    ],
+    [
+      44,
+      46,
+      0,
+      47,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "INPUT",
+      "bounding": [
+        86.28082275390625,
+        -458.3121337890625,
+        473.7823791503906,
+        845.9147338867188
+      ],
+      "color": "#a1309b",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "SONG GENERATION",
+      "bounding": [
+        610.4627075195312,
+        -453.13714599609375,
+        470.2752685546875,
+        369.99713134765625
+      ],
+      "color": "#8A8",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "BILLING",
+      "bounding": [
+        1126.37744140625,
+        -455.8213195800781,
+        471.9862976074219,
+        401.38153076171875
+      ],
+      "color": "#A88",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "SAVING",
+      "bounding": [
+        1126.2064208984375,
+        -33.29636001586914,
+        475.87152099609375,
+        393.11004638671875
+      ],
+      "color": "#8AA",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "INSTRUMENTAL GENERATION",
+      "bounding": [
+        610.9275512695312,
+        -53.47383499145508,
+        469.0227355957031,
+        336.9253845214844
+      ],
+      "color": "#8A8",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "AUDIO OUTPUT",
+      "bounding": [
+        1644.2978515625,
+        -229.18862915039062,
+        571.5702514648438,
+        388.8797607421875
+      ],
+      "color": "#88A",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.8264462809917354,
+      "offset": [
+        413.8010825533305,
+        980.8725994722435
+      ]
+    },
+    "frontendVersion": "1.27.7"
+  },
+  "version": 0.4
+}

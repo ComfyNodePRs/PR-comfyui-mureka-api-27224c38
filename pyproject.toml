@@ -1,0 +1,38 @@
+[project]
+name = "comfyui-mureka-api"
+description = "A set of ComfyUI custom nodes allowing the use of the Mureka API in your workflows"
+version = "1.0.0"
+license = {file = "LICENSE"}
+dependencies = [
+    "requests",
+    "pydantic",
+    "torch",
+    "av",
+    "numpy",
+]
+
+[project.urls]
+Repository = "https://github.com/leewinder/comfyui-mureka-api"
+#  Used by Comfy Registry https://registry.comfy.org
+Documentation = "https://github.com/leewinder/comfyui-mureka-api/blob/main/README.md"
+"Bug Tracker" = "https://github.com/leewinder/comfyui-mureka-api/issues"
+
+[tool.comfy]
+PublisherId = "comfy-lee"
+DisplayName = "Mureka API"
+Icon = ""
+includes = [] 
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["test"]
+pythonpath = ["src"]
+# Avoid importing the main package during test discovery
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pylint"]
+
+

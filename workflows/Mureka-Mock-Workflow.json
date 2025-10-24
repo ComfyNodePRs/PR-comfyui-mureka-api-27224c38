@@ -1,0 +1,255 @@
+{
+  "id": "22ba89ba-88b2-49f8-9eef-e546bbd318d6",
+  "revision": 0,
+  "last_node_id": 54,
+  "last_link_id": 46,
+  "nodes": [
+    {
+      "id": 46,
+      "type": "Mureka Decode Audio",
+      "pos": [
+        1140.7655029296875,
+        -369.9603576660156
+      ],
+      "size": [
+        213.26292419433594,
+        26
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "result",
+          "type": "MUREKA_GENERATION_RESULT",
+          "link": 45
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            44
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "leewinder/comfyui-mureka-api",
+        "ver": "419ff7bf2d20299095e6259e90a08ba2d353836a",
+        "Node name for S&R": "Mureka Decode Audio"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 47,
+      "type": "SaveAudioMP3",
+      "pos": [
+        1392.201416015625,
+        -368.6698913574219
+      ],
+      "size": [
+        270,
+        136
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 44
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.62",
+        "Node name for S&R": "SaveAudioMP3"
+      },
+      "widgets_values": [
+        "audio/ComfyUI",
+        "V0"
+      ]
+    },
+    {
+      "id": 53,
+      "type": "Mureka Mock Generation",
+      "pos": [
+        628.2930908203125,
+        -370.4276428222656
+      ],
+      "size": [
+        454.7572326660156,
+        496.20892333984375
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "MUREKA_GENERATION_RESULT",
+          "links": [
+            45,
+            46
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "leewinder/comfyui-mureka-api",
+        "ver": "419ff7bf2d20299095e6259e90a08ba2d353836a",
+        "Node name for S&R": "Mureka Mock Generation"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 45,
+      "type": "Mureka Save",
+      "pos": [
+        1135.3109130859375,
+        -182.77383422851562
+      ],
+      "size": [
+        529.5308227539062,
+        82
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "result",
+          "type": "MUREKA_GENERATION_RESULT",
+          "link": 46
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "aux_id": "leewinder/comfyui-mureka-api",
+        "ver": "419ff7bf2d20299095e6259e90a08ba2d353836a",
+        "Node name for S&R": "Mureka Save"
+      },
+      "widgets_values": [
+        "audio/ComfyUI",
+        "mp3"
+      ]
+    },
+    {
+      "id": 18,
+      "type": "Note",
+      "pos": [
+        641.4505615234375,
+        176.8714599609375
+      ],
+      "size": [
+        435.6039733886719,
+        150.0928497314453
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "The mock generation node takes the output of a previous geenration, allowing you to mock the generation step and build out future pipeline steps without having to regenerate content each time.\n\nThere are two ways to get the JSON needed for this node\n1 - copy the content of the JSON metadata file that was saved alongside the audio samples when running Mureka Save\n2 - add a Preview Any node and consume the 'result' output of a generation node, and copy the content of that preview box"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 54,
+      "type": "Note",
+      "pos": [
+        1140.317138671875,
+        -50.89306640625
+      ],
+      "size": [
+        524.46337890625,
+        88
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "At this point the 'result' node functions exactly the same as a 'result' output node from a generation step allowing it to be consumed by future nodes as needed"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      44,
+      46,
+      0,
+      47,
+      0,
+      "AUDIO"
+    ],
+    [
+      45,
+      53,
+      0,
+      46,
+      0,
+      "MUREKA_GENERATION_RESULT"
+    ],
+    [
+      46,
+      53,
+      0,
+      45,
+      0,
+      "MUREKA_GENERATION_RESULT"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 2,
+      "title": "SONG GENERATION",
+      "bounding": [
+        610.4627075195312,
+        -453.13714599609375,
+        489.67779541015625,
+        804.33984375
+      ],
+      "color": "#8A8",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "AUDIO OUTPUT",
+      "bounding": [
+        1118.592041015625,
+        -450.9449157714844,
+        567.47705078125,
+        511.1275939941406
+      ],
+      "color": "#88A",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.8264462809917354,
+      "offset": [
+        247.8703794283304,
+        1034.5379900972432
+      ]
+    },
+    "frontendVersion": "1.27.7"
+  },
+  "version": 0.4
+}
